@@ -29,6 +29,11 @@
   .wrap { max-width: 1200px; margin: 0 auto; }
   h1 { font-size: 1.5rem; margin-bottom: 2px; }
   .subtitle { color: var(--muted); margin-top: 0; margin-bottom: 20px; font-size: 0.92rem; }
+  .robot-alert { background: #fff4e5; border: 1px solid #f5b971; border-left: 5px solid #e8890c; color: #6b3a00; border-radius: 10px; padding: 10px 14px; margin: 8px 0 12px; font-size: 0.88rem; line-height: 1.45; }
+  .robot-alert strong { color: #8a4500; }
+  .robot-alert ul { margin: 6px 0 4px 18px; padding: 0; }
+  .robot-alert a { color: #8a4500; font-weight: 600; }
+  .robot-alert .ra-foot { font-size: 0.75rem; color: #8a6a45; margin-top: 4px; }
   .latest-poll-badge {
     display: inline-flex; align-items: center; gap: 7px;
     background: #eef4ff; border: 1px solid #bcd2f7; color: #1a4fa0;
@@ -264,6 +269,7 @@
 <div class="wrap">
   <h1>Simulateur de moyennes — sondages présidentielle 2027</h1>
   <a href="./reports.html" style="display:inline-block; font-size:0.85rem; color:var(--accent); font-weight:600; text-decoration:none; margin:2px 0 4px;">Simulateur de reports de voix (1<sup>er</sup> et 2<sup>nd</sup> tours) →</a>
+  <div id="robotAlert" class="robot-alert" style="display:none;" role="alert"></div>
   <div id="latestPollBadge" class="latest-poll-badge" style="display:none;"></div>
   <p class="subtitle" id="subtitleText">Décochez des candidats, filtrez par institut, par mois ou par hypothèse : les moyennes se recalculent instantanément. 80 sondage(s) et 23 candidat(s) testé(s) au total — 19 vague(s) de terrain représentant 28 147 personne(s) interrogée(s).</p>
 
@@ -1331,7 +1337,7 @@ function switchToMonthMode() {
 // Décochés par défaut à l'ouverture, mais toujours sélectionnables manuellement.
 // Candidats peu testés : affichés en retrait (police plus légère) dans la liste.
 const SECONDARY_CANDIDATES = ["Faure", "Royal", "Maurel", "Guedj", "Bardella", "Knafo", "Ruffin", "Tondelier"];
-const DEFAULT_CHECKED_CANDIDATES = ["Mélenchon", "Arthaud", "Glucksmann", "Tondelier", "Roussel", "Attal", "Philippe", "Retailleau", "Lisnard", "Villepin", "Le Pen", "Zemmour", "Dupont-Aignan"];
+const DEFAULT_CHECKED_CANDIDATES = ["Mélenchon", "Arthaud", "Glucksmann", "Roussel", "Attal", "Philippe", "Retailleau", "Lisnard", "Villepin", "Le Pen", "Zemmour", "Dupont-Aignan"];
 const DEFAULT_UNCHECKED_INSTITUTS = ["Cluster17"];
 
 let state;
@@ -2149,10 +2155,33 @@ renderInstitutList();
 renderMonthList();
 renderNewPollScoreGrid();
 renderInstitutSuggestions();
+// --- Alerte du robot de mise à jour -------------------------------------------
+// Visible par tous, tant qu'une PR « ⚠️ … » ou un ticket « ⚠️ … » du robot est ouvert sur GitHub.
+function checkRobotAlerts() {
+  const box = document.getElementById("robotAlert");
+  if (!box) return;
+  fetch("https://api.github.com/repos/fondapol/Sondages-2027/issues?state=open&per_page=50", { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : [])
+    .then(items => {
+      const alerts = (Array.isArray(items) ? items : []).filter(it => (it.title || "").trim().startsWith("⚠️"));
+      if (!alerts.length) { box.style.display = "none"; return; }
+      box.innerHTML = alerts.map(it => {
+        const lines = String(it.body || "").split("\n").map(l => l.trim()).filter(l => l.startsWith("- ")).slice(0, 6);
+        return `<div><strong>⚠️ Attention : vérification à faire.</strong> ${escapeHtml(it.title.replace(/^⚠️\s*/, ""))}
+          ${lines.length ? `<ul>${lines.map(l => `<li>${escapeHtml(l.slice(2))}</li>`).join("")}</ul>` : ""}
+          <a href="${escapeHtml(it.html_url)}" target="_blank" rel="noopener">Voir sur GitHub →</a></div>`;
+      }).join("<hr style='border:none;border-top:1px solid #f5d3a6;margin:8px 0'>") +
+        `<div class="ra-foot">Les sondages concernés ne sont pas publiés tant que la vérification n'est pas faite.</div>`;
+      box.style.display = "";
+    })
+    .catch(() => {});
+}
+
 renderManualPollsList();
 render();
 renderRecentPolls();
 makeCardsCollapsible();
+checkRobotAlerts();
 }
 
 

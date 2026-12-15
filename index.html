@@ -2156,18 +2156,10 @@ renderMonthList();
 renderNewPollScoreGrid();
 renderInstitutSuggestions();
 // --- Alerte du robot de mise à jour -------------------------------------------
-// Visible seulement dans les navigateurs où elle a été activée une fois en ouvrant le site
-// avec « ?alertes » à la fin de l'adresse (« ?alertes=non » pour la retirer) : les visiteurs ne la voient pas.
-// Elle s'affiche tant qu'une PR « ⚠️ … » ou un ticket « ⚠️ … » du robot est ouvert sur GitHub.
+// Visible par tous, tant qu'une PR « ⚠️ … » ou un ticket « ⚠️ … » du robot est ouvert sur GitHub.
 function checkRobotAlerts() {
   const box = document.getElementById("robotAlert");
   if (!box) return;
-  const q = new URLSearchParams(location.search).get("alertes");
-  try {
-    if (q === "non") localStorage.removeItem("robotAlerts");
-    else if (q !== null) localStorage.setItem("robotAlerts", "1");
-    if (localStorage.getItem("robotAlerts") !== "1") return;
-  } catch (e) { if (q === null || q === "non") return; }
   fetch("https://api.github.com/repos/fondapol/Sondages-2027/issues?state=open&per_page=50", { cache: "no-cache" })
     .then(r => r.ok ? r.json() : [])
     .then(items => {
@@ -2179,7 +2171,7 @@ function checkRobotAlerts() {
           ${lines.length ? `<ul>${lines.map(l => `<li>${escapeHtml(l.slice(2))}</li>`).join("")}</ul>` : ""}
           <a href="${escapeHtml(it.html_url)}" target="_blank" rel="noopener">Voir sur GitHub →</a></div>`;
       }).join("<hr style='border:none;border-top:1px solid #f5d3a6;margin:8px 0'>") +
-        `<div class="ra-foot">Les sondages concernés ne sont pas publiés tant que la vérification n'est pas faite. Message visible seulement dans votre navigateur.</div>`;
+        `<div class="ra-foot">Les sondages concernés ne sont pas publiés tant que la vérification n'est pas faite.</div>`;
       box.style.display = "";
     })
     .catch(() => {});

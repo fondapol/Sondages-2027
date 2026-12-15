@@ -2168,8 +2168,7 @@ function checkRobotAlerts() {
       box.innerHTML = alerts.map(it => {
         const lines = String(it.body || "").split("\n").map(l => l.trim()).filter(l => l.startsWith("- ")).slice(0, 6);
         return `<div><strong>⚠️ Attention : vérification à faire.</strong> ${escapeHtml(it.title.replace(/^⚠️\s*/, ""))}
-          ${lines.length ? `<ul>${lines.map(l => `<li>${escapeHtml(l.slice(2))}</li>`).join("")}</ul>` : ""}
-          <a href="${escapeHtml(it.html_url)}" target="_blank" rel="noopener">Voir sur GitHub →</a></div>`;
+          ${lines.length ? `<ul>${lines.map(l => `<li>${escapeHtml(l.slice(2))}</li>`).join("")}</ul>` : ""}</div>`;
       }).join("<hr style='border:none;border-top:1px solid #f5d3a6;margin:8px 0'>") +
         `<div class="ra-foot">Les sondages concernés ne sont pas publiés tant que la vérification n'est pas faite.</div>`;
       box.style.display = "";

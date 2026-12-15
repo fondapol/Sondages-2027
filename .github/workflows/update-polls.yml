@@ -10,10 +10,14 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
+  pages: write
 
 jobs:
   update-polls:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
@@ -29,39 +33,62 @@ jobs:
       - name: Lancer le script de mise à jour
         env:
           PR_NOTES_FILE: ${{ runner.temp }}/pr-notes.md
+          ANOMALIES_FILE: ${{ runner.temp }}/anomalies.md
         run: python scripts/update_polls.py
 
-      - name: Vérifier s'il y a des changements
+      - name: Vérifier s'il y a des changements et des anomalies
         id: git-check
         run: |
           git diff --quiet data.json || echo "changed=true" >> "$GITHUB_OUTPUT"
+          if [ -s "$RUNNER_TEMP/anomalies.md" ]; then echo "anomalies=true" >> "$GITHUB_OUTPUT"; fi
 
       - name: Préparer la description de la Pull Request
         if: steps.git-check.outputs.changed == 'true'
         run: |
-          cat > "$RUNNER_TEMP/pr-body.md" <<'EOF'
-          Ce robot a trouvé de nouveaux sondages sur Wikipédia et propose de les ajouter.
-
-          **À vérifier avant de valider :**
-          - Les scores paraissent-ils cohérents avec les sondages précédents ?
-          - Le nom d'hypothèse généré automatiquement a-t-il un sens ?
-          - Les nouveaux candidats éventuels (liste ci-dessous) sont-ils bien classés ?
-
-          Regarde l'onglet **"Files changed"** de cette Pull Request pour voir précisément les lignes ajoutées à `data.json`, puis clique sur **"Merge pull request"** pour publier ces sondages sur le site — ou ferme cette PR sans merger si quelque chose cloche.
-          EOF
-          if [ -s "$RUNNER_TEMP/pr-notes.md" ]; then
-            echo >> "$RUNNER_TEMP/pr-body.md"
-            cat "$RUNNER_TEMP/pr-notes.md" >> "$RUNNER_TEMP/pr-body.md"
+          if [ -s "$RUNNER_TEMP/anomalies.md" ]; then
+            {
+              echo "## ⚠️ Anomalies détectées — publication automatique suspendue"
+              echo
+              echo "Le robot a trouvé de nouveaux sondages, mais quelque chose lui paraît anormal. Rien n'est publié tant que cette Pull Request n'est pas validée (**Merge pull request**) ou fermée."
+              echo
+              cat "$RUNNER_TEMP/anomalies.md"
+              echo
+            } > "$RUNNER_TEMP/pr-body.md"
+          else
+            {
+              echo "Nouveaux sondages trouvés sur Wikipédia. Aucun contrôle n'a signalé d'anomalie : cette Pull Request est **fusionnée automatiquement** et le site mis à jour."
+              echo
+              echo "Contrôles passés : total de chaque hypothèse entre 97 et 103 %, au moins 5 candidats, date de terrain récente, aucun score à plus de 10 points de la moyenne récente du candidat, aucun nouveau candidat, aucune ligne de Wikipédia écartée."
+              echo
+            } > "$RUNNER_TEMP/pr-body.md"
           fi
+          if [ -s "$RUNNER_TEMP/pr-notes.md" ]; then cat "$RUNNER_TEMP/pr-notes.md" >> "$RUNNER_TEMP/pr-body.md"; fi
 
-      - name: Ouvrir une Pull Request si des sondages ont été ajoutés
+      - name: Ouvrir la Pull Request
+        id: cpr
         if: steps.git-check.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v6
         with:
           commit-message: "Nouveaux sondages détectés automatiquement"
-          title: "📊 Nouveaux sondages à valider"
+          title: ${{ steps.git-check.outputs.anomalies == 'true' && '⚠️ Nouveaux sondages à vérifier (anomalie détectée)' || '📊 Nouveaux sondages (ajout automatique)' }}
           body-path: ${{ runner.temp }}/pr-body.md
           branch: auto-update-polls
           delete-branch: true
           labels: |
             sondages automatiques
+
+      - name: Fusionner automatiquement si rien d'anormal
+        if: steps.git-check.outputs.changed == 'true' && steps.git-check.outputs.anomalies != 'true' && steps.cpr.outputs.pull-request-number != ''
+        run: |
+          gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --repo "$GITHUB_REPOSITORY" --merge --delete-branch
+          # Relance la mise en ligne du site (une fusion faite par le robot ne la déclenche pas toujours)
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Relance du site impossible ; elle se fera au prochain changement."
+
+      - name: Signaler une anomalie sans nouveau sondage
+        if: steps.git-check.outputs.changed != 'true' && steps.git-check.outputs.anomalies == 'true'
+        run: |
+          title="⚠️ Robot des sondages : anomalie à vérifier"
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number')
+          { echo "Passage du $(date -u +'%d/%m/%Y %H:%M') UTC :"; echo; cat "$RUNNER_TEMP/anomalies.md"; } > "$RUNNER_TEMP/issue.md"
+          if [ -n "$num" ]; then gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/issue.md"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/issue.md"; fi

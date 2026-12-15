@@ -132,6 +132,54 @@ def infer_classification(col_index, ordered_names, candidates_by_name):
     return bloc, sub_bloc, confident
 
 
+ANOMALY_TOTAL_RANGE = (97, 103)   # total d'une hypothèse (arrondis compris)
+ANOMALY_JUMP = 10                 # écart (points) avec la moyenne récente du candidat
+ANOMALY_RECENT_DAYS = 45
+
+
+def find_anomalies(new_polls, existing, newly_created, skipped_rows):
+    """Tout ce qui doit empêcher la publication automatique et demander une vérification."""
+    out = []
+    for wiki_name, name, bloc, sub_bloc, confident in newly_created:
+        out.append(f"Nouveau candidat « {name} » (classé automatiquement {sub_bloc}) : classement à vérifier.")
+    if skipped_rows:
+        out.append("Lignes de Wikipédia écartées car mal lues : " + ", ".join(sorted(set(skipped_rows))) + ".")
+    today = datetime.now()
+    for p in new_polls:
+        label = f"{p['institut']} ({p['date']}) — {p['hypothese'].split(':')[0].strip()}"
+        vals = [float(v) for v in p["scores"].values() if _tested(v)]
+        tot = sum(vals)
+        if not (ANOMALY_TOTAL_RANGE[0] <= tot <= ANOMALY_TOTAL_RANGE[1]):
+            out.append(f"{label} : total de {tot:g} % (attendu autour de 100 %).")
+        if len(vals) < 5:
+            out.append(f"{label} : seulement {len(vals)} candidats (ligne de second tour ou mal lue ?).")
+        d = poll_day(p["date"])
+        if d is None or d > today or (today - d).days > 60:
+            out.append(f"{label} : date de terrain inattendue ({p['date']}).")
+        # écart avec la moyenne récente de chaque candidat (tous instituts)
+        for name, v in p["scores"].items():
+            if not _tested(v):
+                continue
+            recent = [float(q["scores"][name]) for q in existing
+                      if _tested(q["scores"].get(name)) and poll_day(q["date"]) and d
+                      and 0 <= (d - poll_day(q["date"])).days <= ANOMALY_RECENT_DAYS]
+            if len(recent) >= 3:
+                avg = sum(recent) / len(recent)
+                if abs(float(v) - avg) > ANOMALY_JUMP:
+                    out.append(f"{label} : {name} à {float(v):g} % contre {avg:.1f} % en moyenne récente.")
+    return out
+
+
+def write_anomalies(items):
+    """Écrit les anomalies (une par ligne) dans ANOMALIES_FILE ; fichier vide = rien d'anormal."""
+    path = os.environ.get("ANOMALIES_FILE")
+    for a in items:
+        print(f"::warning::Anomalie : {a}")
+    if path:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("".join(f"- {a}\n" for a in items))
+
+
 def write_pr_notes(newly_created, known_candidates, skipped_rows=(), filled_starts=0):
     """Écrit un résumé Markdown (candidats créés / à vérifier) dans le fichier indiqué
     par PR_NOTES_FILE, repris dans la description de la Pull Request automatique."""
@@ -185,8 +233,17 @@ def save_data(data):
         f.write(text)
 
 
+def _tested(v):
+    """Un candidat compte comme testé s'il a un score strictement positif
+    (0, « – » et vide sont équivalents : Wikipédia et les notices ne les notent pas pareil)."""
+    try:
+        return v is not None and float(v) > 0
+    except (TypeError, ValueError):
+        return False
+
+
 def candidate_signature(scores):
-    names = sorted(n for n, v in scores.items() if v is not None)
+    names = sorted(n for n, v in scores.items() if _tested(v))
     return "|".join(names)
 
 
@@ -202,8 +259,8 @@ def poll_day(date_str):
 
 
 def same_scores(a, b):
-    ka = {k: v for k, v in a.items() if v is not None}
-    kb = {k: v for k, v in b.items() if v is not None}
+    ka = {k: v for k, v in a.items() if _tested(v)}
+    kb = {k: v for k, v in b.items() if _tested(v)}
     return ka.keys() == kb.keys() and all(abs(float(ka[k]) - float(kb[k])) < 1e-9 for k in ka)
 
 
@@ -471,6 +528,7 @@ def main():
         df = fetch_wikipedia_table()
     except Exception as e:
         print(f"::warning::Échec de récupération de la page Wikipédia : {e}")
+        write_anomalies([f"Le robot n'a pas pu lire le tableau des sondages sur Wikipédia : {e}"])
         sys.exit(0)
 
     print(f"[diag] Tableau trouvé : {len(df)} lignes.")
@@ -488,6 +546,9 @@ def main():
     NON_CANDIDATE = re.compile(r"unnamed|_level_\d|^\s*\d*\s*$|^(lead|others?|abs(?:t\w*)?\.?|blank|none|n/?a)\b", re.IGNORECASE)
     other_cols = [c for c in header if c not in ("Polling firm", "Fieldwork date", "Sample size")]
     junk_cols = [c for c in other_cols if NON_CANDIDATE.search(str(c))]
+    # Seules les colonnes sans nom (cellule fusionnée mal lue) signalent une ligne décalée ;
+    # « Abs. », « Lead »… sont de vraies colonnes, remplies normalement.
+    unnamed_cols = [c for c in junk_cols if re.search(r"unnamed|_level_\d|^\s*\d*\s*$", str(c), re.IGNORECASE)]
     candidate_cols = [c for c in other_cols if c not in junk_cols]
     if junk_cols:
         print(f"[info] Colonnes ignorées (pas des candidats) : {junk_cols}")
@@ -556,7 +617,7 @@ def main():
 
         # Une valeur dans une colonne sans nom signale une ligne décalée (cellules
         # fusionnées mal lues) : on l'écarte plutôt que d'importer des scores faux.
-        if any(parse_percent(str(row.get(c, ""))) is not None for c in junk_cols):
+        if any(parse_percent(str(row.get(c, ""))) is not None for c in unnamed_cols):
             skipped_rows.append(f"{current_institut} ({current_date})")
             print(f"::warning::Ligne écartée (colonnes décalées) : {current_institut} {current_date}")
             continue
@@ -609,6 +670,7 @@ def main():
         filled_starts += fill_start_dates(t, data["polls"])
 
     write_pr_notes(newly_created, known_candidates, skipped_rows, filled_starts)
+    write_anomalies(find_anomalies(new_polls, data["polls"], newly_created, skipped_rows))
     if filled_starts:
         print(f"{filled_starts} date(s) de début de terrain complétée(s).")
 

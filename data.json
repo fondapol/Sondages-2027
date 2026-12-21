@@ -42,8 +42,8 @@
   },
   {
    "name": "Villepin",
-   "bloc": "BLOC GAUCHE",
-   "subBloc": "Gauche classique"
+   "bloc": "DIVERS",
+   "subBloc": "Divers"
   },
   {
    "name": "Philippe",
@@ -329,7 +329,7 @@
     "Dupont-Aignan": 2
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.5,
+    "BLOC GAUCHE": 31.0,
     "CENTRE": 18,
     "BLOC DROITE": 48.5
    },
@@ -375,7 +375,7 @@
     "Dupont-Aignan": 2.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 32,
+    "BLOC GAUCHE": 29.0,
     "CENTRE": 20.5,
     "BLOC DROITE": 47.5
    },
@@ -1438,7 +1438,7 @@
     "Dupont-Aignan": 2.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 29,
+    "BLOC GAUCHE": 26.0,
     "CENTRE": 25.5,
     "BLOC DROITE": 45.5
    },
@@ -1484,7 +1484,7 @@
     "Dupont-Aignan": 2.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.5,
+    "BLOC GAUCHE": 31.5,
     "CENTRE": 16,
     "BLOC DROITE": 49.5
    },
@@ -2551,7 +2551,7 @@
     "Dupont-Aignan": 1.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.5,
+    "BLOC GAUCHE": 31.5,
     "CENTRE": 19,
     "BLOC DROITE": 47.5
    },
@@ -2597,7 +2597,7 @@
     "Dupont-Aignan": 1.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 36,
+    "BLOC GAUCHE": 33.5,
     "CENTRE": 16.5,
     "BLOC DROITE": 47.5
    },
@@ -2644,7 +2644,7 @@
     "Dupont-Aignan": 3
    },
    "blocSums": {
-    "BLOC GAUCHE": 35.5,
+    "BLOC GAUCHE": 33.5,
     "CENTRE": 17,
     "BLOC DROITE": 47.5
    },
@@ -2690,9 +2690,9 @@
     "Dupont-Aignan": 1.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.5,
+    "BLOC GAUCHE": 33.0,
     "CENTRE": 13.5,
-    "BLOC DROITE": 50
+    "BLOC DROITE": 50.0
    },
    "sample": 1503,
    "registered": 1390,
@@ -2737,9 +2737,9 @@
     "Dupont-Aignan": 2
    },
    "blocSums": {
-    "BLOC GAUCHE": 38,
+    "BLOC GAUCHE": 35.5,
     "CENTRE": 12,
-    "BLOC DROITE": 50
+    "BLOC DROITE": 50.0
    },
    "sample": 1501,
    "registered": 1378,
@@ -2829,7 +2829,7 @@
     "Dupont-Aignan": 3
    },
    "blocSums": {
-    "BLOC GAUCHE": 31.5,
+    "BLOC GAUCHE": 29.0,
     "CENTRE": 22,
     "BLOC DROITE": 46.5
    },
@@ -2875,7 +2875,7 @@
     "Dupont-Aignan": 2.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 38,
+    "BLOC GAUCHE": 32.0,
     "CENTRE": 11.5,
     "BLOC DROITE": 50.5
    },
@@ -2921,7 +2921,7 @@
     "Dupont-Aignan": 2
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.5,
+    "BLOC GAUCHE": 31.5,
     "CENTRE": 16,
     "BLOC DROITE": 49.5
    },
@@ -3060,9 +3060,9 @@
     "Dupont-Aignan": 1.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 35,
+    "BLOC GAUCHE": 32,
     "CENTRE": 18,
-    "BLOC DROITE": 47
+    "BLOC DROITE": 47.0
    },
    "sample": 1503,
    "registered": 1390,
@@ -3477,9 +3477,9 @@
     "Dupont-Aignan": 2.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 30.5,
+    "BLOC GAUCHE": 28.0,
     "CENTRE": 20.5,
-    "BLOC DROITE": 49
+    "BLOC DROITE": 49.0
    },
    "sample": 1501,
    "registered": 1378,
@@ -4571,9 +4571,9 @@
     "Bertrand": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.0,
-    "CENTRE": 18.0,
-    "BLOC DROITE": 44.0
+    "BLOC GAUCHE": 34.5,
+    "BLOC DROITE": 44.0,
+    "CENTRE": 18.0
    },
    "sample": 1711,
    "registered": null,
@@ -4614,9 +4614,9 @@
     "Bertrand": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 39.0,
-    "CENTRE": 13.5,
-    "BLOC DROITE": 47.5
+    "BLOC GAUCHE": 35.0,
+    "BLOC DROITE": 47.5,
+    "CENTRE": 13.5
    },
    "sample": 1711,
    "registered": null,
@@ -4657,9 +4657,9 @@
     "Bertrand": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.5,
-    "CENTRE": 17.0,
-    "BLOC DROITE": 44.5
+    "BLOC GAUCHE": 35.0,
+    "BLOC DROITE": 44.5,
+    "CENTRE": 17.0
    },
    "sample": 1711,
    "registered": null,
@@ -5115,7 +5115,7 @@
     "Guedj": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 37.0,
+    "BLOC GAUCHE": 34.1,
     "CENTRE": 18.1,
     "BLOC DROITE": 44.9
    },
@@ -5161,7 +5161,7 @@
     "Guedj": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.4,
+    "BLOC GAUCHE": 34.5,
     "CENTRE": 13.8,
     "BLOC DROITE": 47.8
    },
@@ -5437,7 +5437,7 @@
     "Tondelier": 2.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 32.0,
+    "BLOC GAUCHE": 30.0,
     "CENTRE": 18.0,
     "BLOC DROITE": 50.0
    },
@@ -5897,8 +5897,8 @@
     "Guedj": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.5,
-    "CENTRE": 22,
+    "BLOC GAUCHE": 31.5,
+    "CENTRE": 22.0,
     "BLOC DROITE": 44.5
    },
    "sample": 1527,
@@ -6172,9 +6172,9 @@
     "Mélenchon": 16.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 35.0,
-    "CENTRE": 18.0,
-    "BLOC DROITE": 47.0
+    "BLOC DROITE": 47.0,
+    "BLOC GAUCHE": 33.5,
+    "CENTRE": 18.0
    },
    "sample": 1525,
    "registered": null,
@@ -6443,9 +6443,9 @@
     "Maurel": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.0,
-    "CENTRE": 16.5,
-    "BLOC DROITE": 45.5
+    "BLOC DROITE": 45.5,
+    "BLOC GAUCHE": 36.0,
+    "CENTRE": 16.5
    },
    "sample": 1701,
    "registered": null,
@@ -6489,9 +6489,9 @@
     "Maurel": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 41.0,
-    "CENTRE": 10.5,
-    "BLOC DROITE": 48.5
+    "BLOC DROITE": 48.5,
+    "BLOC GAUCHE": 38.0,
+    "CENTRE": 10.5
    },
    "sample": 1701,
    "registered": null,
@@ -7131,9 +7131,9 @@
     "Maurel": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 35.0,
-    "CENTRE": 14.0,
-    "BLOC DROITE": 50.0
+    "BLOC DROITE": 50.0,
+    "BLOC GAUCHE": 34.0,
+    "CENTRE": 14.0
    },
    "sample": 1094,
    "registered": null,
@@ -7591,8 +7591,8 @@
     "Polony": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.5,
-    "CENTRE": 16,
+    "BLOC GAUCHE": 33.0,
+    "CENTRE": 16.0,
     "BLOC DROITE": 49.5
    },
    "sample": 2081,
@@ -7775,9 +7775,9 @@
     "Le Pen": 33.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 35.0,
-    "CENTRE": 15.0,
-    "BLOC DROITE": 50.0
+    "BLOC DROITE": 50.0,
+    "BLOC GAUCHE": 34.0,
+    "CENTRE": 15.0
    },
    "sample": 2094,
    "registered": null,
@@ -7821,9 +7821,9 @@
     "Le Pen": 33.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.0,
     "CENTRE": 10.0,
-    "BLOC DROITE": 52.0
+    "BLOC DROITE": 52.0,
+    "BLOC GAUCHE": 36.0
    },
    "sample": 2094,
    "registered": null,
@@ -8512,9 +8512,9 @@
     "Knafo": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.0,
-    "CENTRE": 12.0,
-    "BLOC DROITE": 52.0
+    "BLOC DROITE": 52.0,
+    "BLOC GAUCHE": 34.0,
+    "CENTRE": 12.0
    },
    "sample": 2101,
    "registered": null,
@@ -8559,9 +8559,9 @@
     "Knafo": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 37.0,
-    "CENTRE": 9.0,
-    "BLOC DROITE": 54.0
+    "BLOC DROITE": 54.0,
+    "BLOC GAUCHE": 35.0,
+    "CENTRE": 9.0
    },
    "sample": 2101,
    "registered": null,
@@ -8895,9 +8895,9 @@
     "Philippot": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 32.5,
-    "CENTRE": 10,
-    "BLOC DROITE": 53
+    "BLOC GAUCHE": 31.5,
+    "CENTRE": 10.0,
+    "BLOC DROITE": 53.0
    },
    "sample": 1242,
    "registered": 1164,
@@ -8944,9 +8944,9 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.5,
-    "CENTRE": 15.0,
-    "BLOC DROITE": 46.5
+    "BLOC DROITE": 46.5,
+    "BLOC GAUCHE": 36.0,
+    "CENTRE": 15.0
    },
    "sample": 1391,
    "registered": null,
@@ -8993,9 +8993,9 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 41.0,
-    "CENTRE": 10.0,
-    "BLOC DROITE": 49.0
+    "BLOC DROITE": 49.0,
+    "BLOC GAUCHE": 38.0,
+    "CENTRE": 10.0
    },
    "sample": 1391,
    "registered": null,
@@ -9532,9 +9532,9 @@
     "Mélenchon": 19.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 37.0,
-    "CENTRE": 9.0,
-    "BLOC DROITE": 54.0
+    "BLOC DROITE": 54.0,
+    "BLOC GAUCHE": 35.0,
+    "CENTRE": 9.0
    },
    "sample": 952,
    "registered": null,
@@ -9728,9 +9728,9 @@
     "Mélenchon": 17.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 32.0,
-    "CENTRE": 14.5,
-    "BLOC DROITE": 48.5
+    "BLOC DROITE": 48.5,
+    "BLOC GAUCHE": 30.5,
+    "CENTRE": 14.5
    },
    "sample": 1690,
    "registered": null,
@@ -10022,9 +10022,9 @@
     "Attal": 4.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.0,
-    "CENTRE": 13.0,
-    "BLOC DROITE": 51.0
+    "BLOC DROITE": 51.0,
+    "BLOC GAUCHE": 32.0,
+    "CENTRE": 13.0
    },
    "sample": 2088,
    "registered": null,
@@ -10071,9 +10071,9 @@
     "Attal": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 35.0,
-    "CENTRE": 10.0,
-    "BLOC DROITE": 51.0
+    "BLOC DROITE": 51.0,
+    "BLOC GAUCHE": 33.0,
+    "CENTRE": 10.0
    },
    "sample": 2088,
    "registered": null,
@@ -10316,9 +10316,9 @@
     "Attal": 4.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.0,
-    "CENTRE": 11.0,
-    "BLOC DROITE": 52.0
+    "BLOC DROITE": 52.0,
+    "BLOC GAUCHE": 34.0,
+    "CENTRE": 11.0
    },
    "sample": 952,
    "registered": null,
@@ -10559,9 +10559,9 @@
     "Lagarde": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.0,
-    "CENTRE": 12.0,
-    "BLOC DROITE": 54.0
+    "BLOC DROITE": 54.0,
+    "BLOC GAUCHE": 31.0,
+    "CENTRE": 12.0
    },
    "sample": 912,
    "registered": null,
@@ -10608,7 +10608,7 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 31.0,
+    "BLOC GAUCHE": 29.0,
     "CENTRE": 11.0,
     "BLOC DROITE": 55.5
    },
@@ -10657,7 +10657,7 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 32.0,
+    "BLOC GAUCHE": 30.0,
     "CENTRE": 11.5,
     "BLOC DROITE": 56.5
    },
@@ -10706,7 +10706,7 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
+    "BLOC GAUCHE": 32.0,
     "CENTRE": 12.0,
     "BLOC DROITE": 56.0
    },
@@ -10949,7 +10949,7 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
+    "BLOC GAUCHE": 31.0,
     "CENTRE": 12.0,
     "BLOC DROITE": 52.0
    },
@@ -10998,7 +10998,7 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.5,
+    "BLOC GAUCHE": 33.5,
     "CENTRE": 10.0,
     "BLOC DROITE": 49.0
    },
@@ -11047,7 +11047,7 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.5,
+    "BLOC GAUCHE": 35.5,
     "CENTRE": 11.0,
     "BLOC DROITE": 50.5
    },
@@ -11242,8 +11242,8 @@
     "Retailleau": 4.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 31.0,
     "CENTRE": 11.0,
+    "BLOC GAUCHE": 29.0,
     "BLOC DROITE": 57.0
    },
    "sample": 2103,
@@ -11291,8 +11291,8 @@
     "Retailleau": 4.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 31.0,
     "CENTRE": 11.0,
+    "BLOC GAUCHE": 29.0,
     "BLOC DROITE": 57.0
    },
    "sample": 2103,
@@ -11340,9 +11340,9 @@
     "Retailleau": 3.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.0,
-    "CENTRE": 8.0,
-    "BLOC DROITE": 58.0
+    "BLOC GAUCHE": 31.0,
+    "BLOC DROITE": 58.0,
+    "CENTRE": 8.0
    },
    "sample": 2103,
    "registered": null,
@@ -11389,9 +11389,9 @@
     "Retailleau": 4.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.0,
-    "CENTRE": 8.0,
-    "BLOC DROITE": 57.0
+    "BLOC GAUCHE": 31.0,
+    "BLOC DROITE": 57.0,
+    "CENTRE": 8.0
    },
    "sample": 2103,
    "registered": null,
@@ -11438,8 +11438,8 @@
     "Retailleau": 5.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
     "CENTRE": 6.0,
+    "BLOC GAUCHE": 32.0,
     "BLOC DROITE": 59.0
    },
    "sample": 2103,
@@ -11487,8 +11487,8 @@
     "Retailleau": 4.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
     "CENTRE": 6.0,
+    "BLOC GAUCHE": 32.0,
     "BLOC DROITE": 59.0
    },
    "sample": 2103,
@@ -11682,9 +11682,9 @@
     "Arthaud": 1.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
+    "BLOC DROITE": 57.0,
     "CENTRE": 9.0,
-    "BLOC DROITE": 57.0
+    "BLOC GAUCHE": 33.0
    },
    "sample": 945,
    "registered": null,
@@ -11731,9 +11731,9 @@
     "Arthaud": 1.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
-    "CENTRE": 9.0,
-    "BLOC DROITE": 57.0
+    "BLOC DROITE": 57.0,
+    "BLOC GAUCHE": 32.0,
+    "CENTRE": 9.0
    },
    "sample": 945,
    "registered": null,
@@ -11780,9 +11780,9 @@
     "Arthaud": 1.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 35.0,
-    "CENTRE": 8.0,
-    "BLOC DROITE": 57.0
+    "BLOC DROITE": 57.0,
+    "BLOC GAUCHE": 33.0,
+    "CENTRE": 8.0
    },
    "sample": 945,
    "registered": null,
@@ -11829,8 +11829,8 @@
     "Philippot": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.0,
-    "CENTRE": 10,
+    "BLOC GAUCHE": 31.5,
+    "CENTRE": 10.0,
     "BLOC DROITE": 54.5
    },
    "sample": 2020,
@@ -11878,9 +11878,9 @@
     "Philippot": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
-    "CENTRE": 10,
-    "BLOC DROITE": 56
+    "BLOC GAUCHE": 32.0,
+    "CENTRE": 10.0,
+    "BLOC DROITE": 56.0
    },
    "sample": 2020,
    "registered": 1884,
@@ -11927,9 +11927,9 @@
     "Philippot": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.0,
-    "CENTRE": 9,
-    "BLOC DROITE": 55
+    "BLOC GAUCHE": 33.0,
+    "CENTRE": 9.0,
+    "BLOC DROITE": 55.0
    },
    "sample": 2020,
    "registered": 1884,
@@ -12073,7 +12073,7 @@
     "Philippot": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.5,
+    "BLOC GAUCHE": 32.5,
     "CENTRE": 9.5,
     "BLOC DROITE": 53.0
    },
@@ -12317,9 +12317,9 @@
     "Attal": 3.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.0,
-    "CENTRE": 10.5,
-    "BLOC DROITE": 51.0
+    "BLOC GAUCHE": 33.5,
+    "BLOC DROITE": 51.0,
+    "CENTRE": 10.5
    },
    "sample": 12490,
    "registered": null,
@@ -12366,7 +12366,7 @@
     "Attal": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 38.0,
+    "BLOC GAUCHE": 35.0,
     "CENTRE": 9.5,
     "BLOC DROITE": 50.5
    },
@@ -12415,9 +12415,9 @@
     "Attal": 6.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 39.5,
-    "CENTRE": 6.0,
-    "BLOC DROITE": 52.5
+    "BLOC GAUCHE": 36.0,
+    "BLOC DROITE": 52.5,
+    "CENTRE": 6.0
    },
    "sample": 12490,
    "registered": null,
@@ -12464,9 +12464,9 @@
     "Attal": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 39.5,
-    "CENTRE": 12.0,
-    "BLOC DROITE": 46.0
+    "BLOC GAUCHE": 36.0,
+    "BLOC DROITE": 46.0,
+    "CENTRE": 12.0
    },
    "sample": 12490,
    "registered": null,
@@ -12513,9 +12513,9 @@
     "Attal": 7.5
    },
    "blocSums": {
-    "BLOC GAUCHE": 41.0,
-    "CENTRE": 7.5,
-    "BLOC DROITE": 48.5
+    "BLOC GAUCHE": 37.0,
+    "BLOC DROITE": 48.5,
+    "CENTRE": 7.5
    },
    "sample": 12490,
    "registered": null,
@@ -12562,9 +12562,9 @@
     "Bertrand": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 35.0,
-    "CENTRE": 9.0,
-    "BLOC DROITE": 56.0
+    "BLOC GAUCHE": 33.0,
+    "BLOC DROITE": 56.0,
+    "CENTRE": 9.0
    },
    "sample": 1032,
    "registered": null,
@@ -12611,9 +12611,9 @@
     "Mélenchon": 19.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.5,
+    "BLOC DROITE": 54.5,
     "CENTRE": 9.0,
-    "BLOC DROITE": 54.5
+    "BLOC GAUCHE": 33.0
    },
    "sample": 1605,
    "registered": null,
@@ -12660,9 +12660,9 @@
     "Mélenchon": 20.0
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.5,
+    "BLOC DROITE": 55.5,
     "CENTRE": 8.0,
-    "BLOC DROITE": 55.5
+    "BLOC GAUCHE": 34.5
    },
    "sample": 1605,
    "registered": null,
@@ -12806,9 +12806,9 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 32.0,
-    "CENTRE": 9.0,
-    "BLOC DROITE": 56.0
+    "BLOC DROITE": 56.0,
+    "BLOC GAUCHE": 30.0,
+    "CENTRE": 9.0
    },
    "sample": 1045,
    "registered": null,
@@ -12855,9 +12855,9 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 37.0,
-    "CENTRE": 7.0,
-    "BLOC DROITE": 56.0
+    "BLOC DROITE": 56.0,
+    "BLOC GAUCHE": 33.0,
+    "CENTRE": 7.0
    },
    "sample": 1045,
    "registered": null,
@@ -12904,8 +12904,8 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 39.0,
-    "BLOC DROITE": 62.0
+    "BLOC DROITE": 62.0,
+    "BLOC GAUCHE": 34.0
    },
    "sample": 1045,
    "registered": null,
@@ -12952,9 +12952,9 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 41.0,
-    "CENTRE": 12.0,
-    "BLOC DROITE": 48.0
+    "BLOC DROITE": 48.0,
+    "BLOC GAUCHE": 36.0,
+    "CENTRE": 12.0
    },
    "sample": 1045,
    "registered": null,
@@ -13001,9 +13001,9 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 37.0,
-    "CENTRE": 5.0,
-    "BLOC DROITE": 58.0
+    "BLOC DROITE": 58.0,
+    "BLOC GAUCHE": 34.0,
+    "CENTRE": 5.0
    },
    "sample": 1045,
    "registered": null,
@@ -13050,9 +13050,9 @@
     "Ruffin": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 36.0,
-    "CENTRE": 9.0,
-    "BLOC DROITE": 56.0
+    "BLOC DROITE": 56.0,
+    "BLOC GAUCHE": 34.0,
+    "CENTRE": 9.0
    },
    "sample": 1045,
    "registered": null,
@@ -13099,8 +13099,8 @@
     "Maurel": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 33.0,
     "CENTRE": 11.0,
+    "BLOC GAUCHE": 31.0,
     "BLOC DROITE": 55.0
    },
    "sample": 2103,
@@ -13148,8 +13148,8 @@
     "Maurel": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
     "CENTRE": 8.0,
+    "BLOC GAUCHE": 32.0,
     "BLOC DROITE": 57.0
    },
    "sample": 2103,
@@ -13197,7 +13197,7 @@
     "Maurel": null
    },
    "blocSums": {
-    "BLOC GAUCHE": 34.0,
+    "BLOC GAUCHE": 32.0,
     "CENTRE": 6.0,
     "BLOC DROITE": 59.0
    },
